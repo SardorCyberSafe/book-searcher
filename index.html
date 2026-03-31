@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitob Qidiruv — Book Search</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <h1 class="logo">📚 Kitob Qidiruv</h1>
+            <div class="header-controls">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="uz">UZ</button>
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Kitob nomi, muallif yoki mavzu..." autocomplete="off">
+                    <button id="searchBtn" class="btn-search" data-i18n="searchBtn">🔍 Qidirish</button>
+                </div>
+                <div class="filter-row">
+                    <select id="filterLang">
+                        <option value="" data-i18n="anyLanguage">Barcha tillar</option>
+                        <option value="eng">Ingliz</option>
+                        <option value="rus">Rus</option>
+                        <option value="uzb">O'zbek</option>
+                        <option value="fre">Fransuz</option>
+                        <option value="ger">Nemis</option>
+                        <option value="spa">Ispan</option>
+                        <option value="ara">Arab</option>
+                        <option value="chi">Xitoy</option>
+                        <option value="jpn">Yapon</option>
+                        <option value="tur">Turk</option>
+                    </select>
+                    <select id="filterSort">
+                        <option value="relevance" data-i18n="sortByRelevance">Moslik</option>
+                        <option value="new" data-i18n="sortByNew">Yangi</option>
+                        <option value="old" data-i18n="sortByOld">Eski</option>
+                        <option value="title" data-i18n="sortByTitle">Nomi bo'yicha</option>
+                    </select>
+                    <div class="filter-year">
+                        <input type="number" id="yearFrom" placeholder="Yildan" min="1000" max="2026">
+                        <input type="number" id="yearTo" placeholder="Yilgacha" min="1000" max="2026">
+                    </div>
+                </div>
+                <p class="search-hint" data-i18n="searchHint">Masalan: "Harry Potter", "Dostoevsky", "Python programming"</p>
+            </div>
+        </section>
+
+        <div class="main-layout">
+            <section class="results-section">
+                <div class="results-header">
+                    <h2 data-i18n="resultsTitle">Natijalar</h2>
+                    <span class="results-count" id="resultsCount"></span>
+                </div>
+                <div class="book-grid" id="bookGrid"></div>
+                <div class="pagination" id="pagination"></div>
+                <div class="loading" id="loading" style="display:none">
+                    <div class="spinner"></div>
+                    <p data-i18n="searching">Qidirilmoqda...</p>
+                </div>
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📖</div>
+                    <p data-i18n="emptyTitle">Kitob qidirishni boshlang</p>
+                    <p data-i18n="emptyDesc">Yuqoridagi qidiruv maydonidan foydalaning</p>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <div class="sidebar-tabs">
+                    <button class="tab-btn active" data-tab="favorites" data-i18n="favorites">❤️ Sevimlilar</button>
+                    <button class="tab-btn" data-tab="reading" data-i18n="readingList">📋 O'qish ro'yxati</button>
+                </div>
+                <div class="sidebar-content">
+                    <div id="favoritesList" class="saved-list"></div>
+                    <div id="readingList" class="saved-list" style="display:none"></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="bookModal">
+            <button class="modal-close" id="modalClose">×</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
